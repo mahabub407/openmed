@@ -36,6 +36,18 @@ export const MULTIMODAL_PROVIDER_OUTCOMES: readonly ["success", "abstention", "p
 // @public
 export const MULTIMODAL_REFUSALS: readonly ["invalid_multimodal_contract", "unsupported_multimodal_schema", "unsupported_multimodal_capability", "invalid_multimodal_transform", "incomplete_multimodal_provenance"];
 
+// @public
+export const MULTIMODAL_REVIEW_RESULT_ERRORS: readonly ["review_kind_unknown", "review_result_too_large", "review_result_invalid_json", "review_result_invalid_fields", "review_result_unsafe", "review_notice_mismatch", "review_digest_invalid"];
+
+// @public
+export const MULTIMODAL_REVIEW_RESULT_KINDS: readonly ["measurement_for_review", "visual_description", "draft_for_review"];
+
+// @public
+export const MULTIMODAL_REVIEW_RESULT_MAX_BYTES = 65536;
+
+// @public
+export const MULTIMODAL_REVIEW_RESULT_SCHEMA = "openmed.multimodal.review_result.v1";
+
 // @public (undocumented)
 export type MultimodalAbstentionCode = (typeof MULTIMODAL_ABSTENTION_CODES)[number];
 
@@ -215,6 +227,36 @@ export interface MultimodalRectangle {
 // @public (undocumented)
 export type MultimodalRefusal = (typeof MULTIMODAL_REFUSALS)[number];
 
+// @public
+export interface MultimodalReviewResult {
+    // (undocumented)
+    readonly isDiagnostic: false;
+    // (undocumented)
+    readonly kind: MultimodalReviewResultKind;
+    // (undocumented)
+    readonly notice: {
+        readonly identifier: string;
+        readonly text: string;
+    };
+    // (undocumented)
+    readonly outputDigest: string;
+    // (undocumented)
+    readonly requiresReviewerConfirmation: true;
+}
+
+// @public
+export class MultimodalReviewResultError extends Error {
+    constructor(code: MultimodalReviewResultErrorCode);
+    // (undocumented)
+    readonly code: MultimodalReviewResultErrorCode;
+}
+
+// @public (undocumented)
+export type MultimodalReviewResultErrorCode = (typeof MULTIMODAL_REVIEW_RESULT_ERRORS)[number];
+
+// @public (undocumented)
+export type MultimodalReviewResultKind = (typeof MULTIMODAL_REVIEW_RESULT_KINDS)[number];
+
 // @public (undocumented)
 export type MultimodalRotation = 0 | 90 | 180 | 270;
 
@@ -291,6 +333,9 @@ export interface MultimodalVisual {
 
 // @public (undocumented)
 export type MultimodalVisualKind = "page_geometry" | "pixels" | "ocr_span";
+
+// @public
+export function parseMultimodalReviewResult(kind: MultimodalReviewResultKind, json: string | Uint8Array): MultimodalReviewResult;
 
 // (No @packageDocumentation comment for this package)
 

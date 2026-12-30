@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Validate digest-bound multimodal review results in the web package with
+  `parseMultimodalReviewResult`, using the same fields, safety flags and notice
+  checks as Python and Swift (#6020).
+
 ## [4.3.0] - 2026-12-29
 
 OpenMed 4.3 is the long-term-support line for regulated deployments that pin

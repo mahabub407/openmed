@@ -82,6 +82,24 @@ review display, call `generate_with_metadata().render_text()`. The existing
 Python constructor attaches the fixed catalog entry. Decoding in both languages
 requires an explicit, matching notice in the serialized result.
 
+## Web package
+
+`openmed/multimodal` in the `openmed` npm package parses the same three wrappers:
+
+```ts
+import { parseMultimodalReviewResult } from "openmed/multimodal";
+
+const result = parseMultimodalReviewResult("measurement_for_review", json);
+console.log(result.notice.text, result.outputDigest);
+```
+
+The rules match Python: exact keys, both safety flags, the published notice for
+the requested kind, a lowercase SHA-256 digest and at most 64 KiB of UTF-8 JSON
+without duplicate keys. A refused wrapper throws `MultimodalReviewResultError`,
+whose `code` is one of `MULTIMODAL_REVIEW_RESULT_ERRORS`. The error holds no
+input value. Parsing makes no network request and does not verify what the digest
+was computed over.
+
 ## Review, registry and privacy boundaries
 
 Existing ECG measurements, slide feature aggregates, image-quality assessments,
